@@ -11,6 +11,7 @@
     <guid isPermaLink="false">foxgames-blog-article-test</guid>
     <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
     <description>Premier article pour vérifier que le blog, le flux RSS et l’image main fonctionnent dans Fox420 Actu.</description>
+    <category>Sponsorisé</category>
     <enclosure url="https://foxlabedave.github.io/blog/a/article-test/main.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://foxlabedave.github.io/blog/a/article-test/main.jpg" medium="image"/>
     <content:encoded><![CDATA[<p>Ceci est un <b>article test</b>. Il sert à vérifier trois choses : l’affichage sur le site, le flux RSS, et l’image « main » dans Fox420 Actu.</p><h2>Ce qu’on vérifie</h2><ul><li>La bannière en haut de l’article</li><li>La vignette « main » dans l’app et dans la liste du blog</li><li>La mise en forme : titres, gras, listes, citations</li></ul><blockquote>Tu peux supprimer cet article depuis la page d’admin quand tout marche.</blockquote><p>Un lien pour finir : <a href="https://foxgames.odoo.com" target="_blank" rel="noopener">le site Fox Games</a>.</p>]]></content:encoded>
