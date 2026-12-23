@@ -15,7 +15,7 @@
       '<meta property="og:description" content="' + esc(p.excerpt) + '">\n' +
       (thumb ? '<meta property="og:image" content="' + esc(thumb) + '">\n' : '') +
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">\n' +
-      '<link rel="stylesheet" href="../../blog.css">\n<link rel="icon" href="../../../favicon.png">\n</head>\n<body>\n<div class="wrap">\n' +
+      '<link rel="stylesheet" href="../../blog.css">\n<link rel="icon" href="../../favicon.png">\n</head>\n<body>\n<div class="wrap">\n' +
       '<header class="top"><a href="' + BLOG + '">Blog Fox Games</a><nav><a href="https://foxgames.odoo.com">Site</a></nav></header>\n' +
       '<article class="post">\n<span class="meta">' + frDate(p.date) + (p.sponsored ? ' · <b>Sponsorisé</b>' : '') + '</span>\n' +
       '<h1>' + esc(p.title) + '</h1>\n' +
