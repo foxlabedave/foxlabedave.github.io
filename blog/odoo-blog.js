@@ -14,7 +14,7 @@ function show(){
   }
   if(!posts.length){el.innerHTML='<p class="fg-blog-empty">Aucun article pour le moment.</p>';return}
   el.innerHTML='<div class="fg-blog-list">'+posts.map(function(p){
-    return '<a class="fg-blog-card" href="#'+encodeURIComponent(p.slug)+'">'+(p.cover?'<img src="'+esc(p.cover)+'" alt="" loading="lazy">':'<div class="fg-blog-ph"></div>')+'<h2>'+esc(p.title)+'</h2><p>'+esc(p.excerpt)+'</p>'+meta(p)+'</a>';
+    return '<a class="fg-blog-card" href="#'+encodeURIComponent(p.slug)+'">'+((p.main||p.cover)?'<img src="'+esc(p.main||p.cover)+'" alt="" loading="lazy">':'<div class="fg-blog-ph"></div>')+'<h2>'+esc(p.title)+'</h2><p>'+esc(p.excerpt)+'</p>'+meta(p)+'</a>';
   }).join('')+'</div>';
 }
 fetch(SRC+'?'+Date.now()).then(function(r){return r.json()}).then(function(all){

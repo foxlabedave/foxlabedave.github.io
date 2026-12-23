@@ -31,8 +31,8 @@ const box=document.getElementById('list');
 fetch('posts.json?'+Date.now()).then(r=>r.json()).then(all=>{
   const posts=all.filter(p=>p.published).sort((a,b)=>b.date.localeCompare(a.date));
   if(!posts.length){box.outerHTML='<p class="empty">Aucun article pour le moment.</p>';return}
-  box.innerHTML=posts.map(p=>`<a class="card" href="article.html?p=${encodeURIComponent(p.slug)}">
-    ${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:'<div class="ph"></div>'}
+  box.innerHTML=posts.map(p=>`<a class="card" href="a/${encodeURIComponent(p.slug)}/">
+    ${(p.main||p.cover)?`<img src="${esc(p.main||p.cover)}" alt="" loading="lazy">`:'<div class="ph"></div>'}
     <h2>${esc(p.title)}</h2><p>${esc(p.excerpt)}</p>
     <span class="meta">${date(p.date)}${p.sponsored?' · <b>Sponsorisé</b>':''}</span></a>`).join('');
 }).catch(()=>{box.outerHTML='<p class="empty">Impossible de charger les articles.</p>'});
