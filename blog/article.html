@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Fox Games</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" type="application/rss+xml" title="Blog Fox Games" href="feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="blog.css">
+<link rel="icon" href="../favicon.png">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html">Blog Fox Games</a>
+    <nav><a href="https://foxgames.odoo.com">Site</a><a href="feed.xml">RSS</a></nav>
+  </header>
+  <article id="post" class="post"></article>
+  <footer class="foot"><span>Fox Games, studio indépendant</span><a href="mailto:foxgames.help@gmail.com">foxgames.help@gmail.com</a></footer>
+</div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const el=document.getElementById('post'),slug=new URLSearchParams(location.search).get('p');
+fetch('posts.json?'+Date.now()).then(r=>r.json()).then(all=>{
+  const p=all.find(x=>x.slug===slug&&x.published);
+  if(!p){el.innerHTML='<h1>Article introuvable</h1><p><a href="index.html">Retour au blog</a></p>';return}
+  document.title=p.title+' | Blog Fox Games';
+  el.innerHTML=`<span class="meta">${date(p.date)}${p.sponsored?' · <b>Sponsorisé</b>':''}</span>
+    <h1>${esc(p.title)}</h1>
+    ${p.cover?`<img class="cover" src="${esc(p.cover)}" alt="">`:''}
+    <div class="body">${p.body}</div>
+    ${p.sponsored?'<p class="note">Cet article est sponsorisé : il a été rédigé dans le cadre d\'un partenariat avec la marque citée.</p>':''}`;
+}).catch(()=>{el.innerHTML='<h1>Impossible de charger l\'article</h1>'});
+}
+</script>
+</body>
+</html>

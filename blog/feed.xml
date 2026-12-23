@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Blog Fox Games</title>
+  <link>https://foxgames.odoo.com/blog</link>
+  <description>Articles, nouveautés et partenaires du studio Fox Games.</description>
+  <language>fr</language>
+</channel>
+</rss>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin blog Fox Games</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="blog.css">
+<style>
+.adm{max-width:820px;padding:28px 0 60px}
+.adm h1{font-size:2.6rem;margin-bottom:18px}
+.box{background:var(--bg2);border-radius:10px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=date],input[type=password],textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+textarea{min-height:80px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);font-weight:700;cursor:pointer}
+.btn.go{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn.red{color:#ff8a7a}
+.tools{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--bg2);padding:8px 0;z-index:2}
+.tools button{min-width:44px;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:700;cursor:pointer}
+#ed{min-height:320px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:14px 16px;outline:none}
+#ed:focus{border-color:var(--green)}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.item small{display:block;color:var(--soft)}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--bg3);color:var(--soft);margin-left:6px}
+.tag.on{color:var(--green)}
+#msg{position:sticky;bottom:12px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:none}
+#coverPrev{max-height:160px;border-radius:8px;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
+.check input{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="wrap adm">
+<h1>Admin du blog</h1>
+
+<div id="login" class="box">
+  <p style="margin-top:0">Colle ta clé GitHub (une seule fois sur ce téléphone). Elle reste dans ce navigateur.</p>
+  <label for="tok">Clé GitHub</label>
+  <input type="password" id="tok" autocomplete="off">
+  <div class="row" style="margin-top:12px"><button class="btn go" id="saveTok">Connexion</button></div>
+</div>
+
+<div id="app" hidden>
+  <div class="row"><button class="btn go" id="newBtn">Nouvel article</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://foxgames.odoo.com/blog" target="_blank" rel="noopener">Voir le blog</a><button class="btn" id="logout">Déconnexion</button></div>
+  <div id="list" class="box"></div>
+
+  <div id="form" class="box" hidden>
+    <label for="f-title">Titre</label><input type="text" id="f-title">
+    <label for="f-date">Date</label><input type="date" id="f-date">
+    <label for="f-excerpt">Résumé (affiché dans la liste et le flux RSS)</label><textarea id="f-excerpt"></textarea>
+    <label>Image de couverture</label>
+    <div class="row"><input type="file" id="f-cover" accept="image/*"><button class="btn red" id="noCover" type="button">Retirer</button></div>
+    <img id="coverPrev" alt="" hidden>
+    <label>Texte</label>
+    <div class="tools">
+      <button type="button" data-c="formatBlock" data-v="h2">T1</button>
+      <button type="button" data-c="formatBlock" data-v="h3">T2</button>
+      <button type="button" data-c="formatBlock" data-v="p">¶</button>
+      <button type="button" data-c="bold"><b>G</b></button>
+      <button type="button" data-c="italic"><i>I</i></button>
+      <button type="button" data-c="insertUnorderedList">Liste</button>
+      <button type="button" data-c="formatBlock" data-v="blockquote">Citation</button>
+      <button type="button" id="linkBtn">Lien</button>
+      <button type="button" id="imgBtn">Image</button>
+      <input type="file" id="f-img" accept="image/*" hidden>
+    </div>
+    <div id="ed" contenteditable="true"></div>
+    <label class="check"><input type="checkbox" id="f-spons"> Article sponsorisé</label>
+    <label class="check"><input type="checkbox" id="f-pub"> Publié (sinon brouillon, invisible)</label>
+    <div class="row" style="margin-top:18px"><button class="btn go" id="saveBtn">Enregistrer</button><button class="btn" id="cancel">Annuler</button><button class="btn red" id="delBtn">Supprimer</button></div>
+  </div>
+  <div id="msg"></div>
+</div>
+</div>
+<script>
+{
+const OWNER='foxlabedave',REPO='foxlabedave.github.io',DIR='blog',SITE='https://foxlabedave.github.io/blog/',BLOG='https://foxgames.odoo.com/blog';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN='',posts=[],sha=null,cur=null,cover='';
+try{TOKEN=localStorage.getItem('fg-blog-token')||''}catch(e){}
+const say=(t,ms=3500)=>{const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);if(ms)say.t=setTimeout(()=>m.style.display='none',ms)};
+const b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(b)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(r.status===404&&!opt.method)return null;
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status);
+  return r.json();
+}
+async function put(path,content64,msg,s){
+  const body={message:msg,content:content64};if(s)body.sha=s;
+  return gh(path,{method:'PUT',body:JSON.stringify(body)});
+}
+async function load(){
+  const f=await gh(DIR+'/posts.json');
+  if(f){posts=JSON.parse(unb64(f.content));sha=f.sha}else{posts=[];sha=null}
+  list();
+}
+function list(){
+  const s=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+  $('list').innerHTML=s.length?s.map(p=>`<div class="item"><div><b>${esc(p.title)}</b><span class="tag ${p.published?'on':''}">${p.published?'Publié':'Brouillon'}</span>${p.sponsored?'<span class="tag">Sponsorisé</span>':''}<small>${esc(p.date)}</small></div><button class="btn" data-edit="${esc(p.slug)}">Modifier</button></div>`).join(''):'<p style="margin:0;color:var(--soft)">Aucun article. Appuie sur « Nouvel article ».</p>';
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function open(p){
+  cur=p;cover=p?.cover||'';
+  $('f-title').value=p?.title||'';$('f-date').value=p?.date||today();$('f-excerpt').value=p?.excerpt||'';
+  $('ed').innerHTML=p?.body||'<p></p>';$('f-spons').checked=!!p?.sponsored;$('f-pub').checked=p?p.published:false;
+  $('coverPrev').hidden=!cover;$('coverPrev').src=cover;$('delBtn').hidden=!p;$('form').hidden=false;$('f-title').focus();
+  $('form').scrollIntoView({behavior:'smooth'});
+}
+const slugify=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'article';
+async function shrink(file,max=1600){
+  const img=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',0.84).split(',')[1];
+}
+async function upload(file){
+  say('Envoi de l\'image…',0);
+  const name=Date.now()+'-'+slugify(file.name.replace(/\.[^.]+$/,''))+'.jpg';
+  await put(`${DIR}/img/${name}`,await shrink(file),'Blog : image '+name);
+  say('Image envoyée');return SITE+'img/'+name;
+}
+const xml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function feed(){
+  const pub=posts.filter(p=>p.published).sort((a,b)=>b.date.localeCompare(a.date));
+  const items=pub.map(p=>`  <item>
+    <title>${xml(p.title)}</title>
+    <link>${BLOG}#${p.slug}</link>
+    <guid isPermaLink="false">foxgames-blog-${p.slug}</guid>
+    <pubDate>${new Date(p.date+'T12:00:00Z').toUTCString()}</pubDate>
+    <description>${xml(p.excerpt)}</description>${p.sponsored?'\n    <category>Sponsorisé</category>':''}${p.cover?`\n    <enclosure url="${xml(p.cover)}" type="image/jpeg" length="0"/>\n    <media:content url="${xml(p.cover)}" medium="image"/>`:''}
+    <content:encoded><![CDATA[${p.body.replace(/]]>/g,']]&gt;')}]]></content:encoded>
+  </item>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Blog Fox Games</title>
+  <link>${BLOG}</link>
+  <description>Articles, nouveautés et partenaires du studio Fox Games.</description>
+  <language>fr</language>
+${items}
+</channel>
+</rss>
+`;
+}
+async function saveAll(msg){
+  const r=await put(DIR+'/posts.json',b64(JSON.stringify(posts,null,1)),msg,sha);sha=r.content.sha;
+  const f=await gh(DIR+'/feed.xml');await put(DIR+'/feed.xml',b64(feed()),'Blog : flux RSS',f?.sha);
+}
+$('saveTok').onclick=async()=>{TOKEN=$('tok').value.trim();try{await load();localStorage.setItem('fg-blog-token',TOKEN);start()}catch(e){say('Clé refusée : '+e.message)}};
+$('logout').onclick=()=>{try{localStorage.removeItem('fg-blog-token')}catch(e){}location.reload()};
+function start(){$('login').hidden=true;$('app').hidden=false}
+$('newBtn').onclick=()=>open(null);
+$('cancel').onclick=()=>{$('form').hidden=true;cur=null};
+$('list').onclick=e=>{const b=e.target.closest('[data-edit]');if(b)open(posts.find(p=>p.slug===b.dataset.edit))};
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('ed').focus();document.execCommand(b.dataset.c,false,b.dataset.v?`<${b.dataset.v}>`:null)});
+$('linkBtn').onclick=()=>{const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed||!$('ed').contains(sel.anchorNode)){say('Sélectionne d\'abord le texte du lien');return}const r=sel.getRangeAt(0);const v=(prompt('Adresse du lien','https://')||'').trim();if(!/^https?:\/\/./.test(v))return;sel.removeAllRanges();sel.addRange(r);document.execCommand('createLink',false,v);$('ed').querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})};
+let range=null;
+$('imgBtn').onclick=()=>{const s=getSelection();range=s.rangeCount&&$('ed').contains(s.anchorNode)?s.getRangeAt(0):null;$('f-img').click()};
+$('f-img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const url=await upload(f);$('ed').focus();if(range){const s=getSelection();s.removeAllRanges();s.addRange(range)}document.execCommand('insertHTML',false,`<img src="${url}" alt=""><p></p>`)}catch(err){say('Erreur image : '+err.message)}};
+$('f-cover').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{cover=await upload(f);$('coverPrev').src=cover;$('coverPrev').hidden=false}catch(err){say('Erreur image : '+err.message)}};
+$('noCover').onclick=()=>{cover='';$('f-cover').value='';$('coverPrev').hidden=true};
+$('saveBtn').onclick=async()=>{
+  const title=$('f-title').value.trim();if(!title){say('Il faut un titre');return}
+  const body=$('ed').innerHTML.replace(/<p><br><\/p>|<p><\/p>/g,'').trim();
+  const p={slug:cur?.slug||slugify(title),title,date:$('f-date').value||today(),excerpt:$('f-excerpt').value.trim(),cover,body,sponsored:$('f-spons').checked,published:$('f-pub').checked};
+  if(!cur){let s=p.slug,i=2;while(posts.some(x=>x.slug===s))s=p.slug+'-'+i++;p.slug=s;posts.push(p)}else posts[posts.findIndex(x=>x.slug===cur.slug)]=p;
+  say('Enregistrement…',0);
+  try{await load2();}catch(e){}
+  try{await saveAll('Blog : '+title);cur=p;list();say('Enregistré. Le blog se met à jour en 1 à 2 minutes.')}catch(e){say('Erreur : '+e.message)}
+};
+async function load2(){const f=await gh(DIR+'/posts.json');if(f&&f.sha!==sha){const remote=JSON.parse(unb64(f.content));for(const r of remote)if(!posts.some(p=>p.slug===r.slug))posts.push(r);sha=f.sha}}
+$('delBtn').onclick=async()=>{
+  if(!cur)return;const b=$('delBtn');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer la suppression';setTimeout(()=>{b.dataset.sure='';b.textContent='Supprimer'},4000);return}
+  posts=posts.filter(p=>p.slug!==cur.slug);say('Suppression…',0);
+  try{await saveAll('Blog : suppression '+cur.title);$('form').hidden=true;cur=null;list();say('Article supprimé')}catch(e){say('Erreur : '+e.message)}
+};
+if(TOKEN)load().then(start).catch(()=>{});
+}
+</script>
+</body>
+</html>
