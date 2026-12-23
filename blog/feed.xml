@@ -6,15 +6,14 @@
   <description>Articles, nouveautés et partenaires du studio Fox Games.</description>
   <language>fr</language>
   <item>
-    <title>Article test du blog Fox Games</title>
-    <link>https://foxlabedave.github.io/blog/a/article-test/</link>
-    <guid isPermaLink="false">foxgames-blog-article-test</guid>
+    <title>420 Quiz &amp; Games arrive bientôt sur Android</title>
+    <link>https://foxlabedave.github.io/blog/a/420-quiz-and-games-arrive/</link>
+    <guid isPermaLink="false">foxgames-blog-420-quiz-and-games-arrive</guid>
     <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-    <description>Premier article pour vérifier que le blog, le flux RSS et l’image main fonctionnent dans Fox420 Actu.</description>
-    <category>Sponsorisé</category>
-    <enclosure url="https://foxlabedave.github.io/blog/a/article-test/main.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://foxlabedave.github.io/blog/a/article-test/main.jpg" medium="image"/>
-    <content:encoded><![CDATA[<p>Ceci est un <b>article test</b>. Il sert à vérifier trois choses : l’affichage sur le site, le flux RSS, et l’image « main » dans Fox420 Actu.</p><h2>Ce qu’on vérifie</h2><ul><li>La bannière en haut de l’article</li><li>La vignette « main » dans l’app et dans la liste du blog</li><li>La mise en forme : titres, gras, listes, citations</li></ul><blockquote>Tu peux supprimer cet article depuis la page d’admin quand tout marche.</blockquote><p>Un lien pour finir : <a href="https://foxgames.odoo.com" target="_blank" rel="noopener">le site Fox Games</a>.</p>]]></content:encoded>
+    <description>Le quiz cannabis de Fox Games sort bientôt : plus de 1 500 questions, 7 thèmes et 4 party games à jouer seul ou entre potes.</description>
+    <enclosure url="https://foxlabedave.github.io/blog/a/420-quiz-and-games-arrive/main.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://foxlabedave.github.io/blog/a/420-quiz-and-games-arrive/main.jpg" medium="image"/>
+    <content:encoded><![CDATA[<p>Après Fox420 Actu, voici la deuxième appli du studio : <b>420 Quiz &amp; Games</b>. Un quiz sur la culture cannabis, son histoire, la plante et ses variétés, avec de quoi jouer seul ou à plusieurs.</p><h2>Plus de 1 500 questions</h2><p>Sept thèmes, chacun avec trois niveaux de difficulté : histoire et lois, culture de la plante, strains et arômes, cannabinoïdes et CBD, hash et extraits, pop culture 420, matériel et accessoires. Après chaque réponse, une courte explication : tu apprends en jouant.</p><h2>Le Bong d’Or et le Défi du jour</h2><p>Le Bong d’Or mélange toutes les catégories, de 15 à 50 questions, avec ou sans chrono. Le Défi du jour, ce sont 10 questions, les mêmes pour tout le monde, pour garder ta série en vie jour après jour.</p><h2>4 party games</h2><ul><li><b>Devine la strain</b> : le téléphone sur le front, pose des questions pour trouver qui tu es.</li><li><b>Duel Buzzer 420</b> : vrai ou faux, le plus rapide buzze.</li><li><b>Le Joint qui brûle</b> : réponds et fais tourner avant que ça crame.</li><li><b>Tournoi Bong d’Or</b> : les mêmes questions pour tous, un seul champion.</li></ul><p>Sur un seul téléphone, ou chacun le sien sur le même Wi-Fi.</p><h2>Et pour revenir chaque jour</h2><p>100 niveaux et 11 rangs, des missions, des succès, des classements avec Google Play Jeux, et une boutique pour personnaliser ton profil avec des Buds gagnés en jouant. Pas de compte à créer, et la plupart des modes marchent hors connexion.</p><blockquote>L’appli est destinée aux adultes. Elle ne vend rien et n’incite pas à la consommation.</blockquote><p>Pour ne pas rater la sortie, suis Fox Games sur <a href="https://www.instagram.com/foxgames_420/" target="_blank" rel="noopener">Instagram</a> ou jette un œil à <a href="https://foxgames.odoo.com/420qg" target="_blank" rel="noopener">la page de l’appli</a>.</p>]]></content:encoded>
   </item>
 </channel>
 </rss>
