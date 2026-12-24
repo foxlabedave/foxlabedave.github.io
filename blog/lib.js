@@ -6,9 +6,11 @@
   function xml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]; }); }
   function frDate(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
   function url(p) { return SITE + 'a/' + p.slug + '/'; }
+  function odoo(p) { return BLOG + '#' + encodeURIComponent(p.slug); }
   function page(p) {
     var thumb = p.main || p.cover || '';
-    return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    // Le lecteur est envoyé sur le site Odoo. L'app lit cette page sans exécuter le script : elle garde le résumé et l'image « main ».
+    return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<script>location.replace(' + JSON.stringify(odoo(p)) + ')</script>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(p.title) + ' | Blog Fox Games</title>\n<meta name="robots" content="noindex">\n' +
       '<meta name="description" content="' + esc(p.excerpt) + '">\n' +
       '<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(p.title) + '">\n' +
@@ -39,6 +41,6 @@
       '  <title>Blog Fox Games</title>\n  <link>' + BLOG + '</link>\n  <description>Articles, nouveautés et partenaires du studio Fox Games.</description>\n  <language>fr</language>\n' +
       (items ? items + '\n' : '') + '</channel>\n</rss>\n';
   }
-  root.FGB = { page: page, feed: feed, url: url, esc: esc, SITE: SITE, BLOG: BLOG };
+  root.FGB = { page: page, feed: feed, url: url, odoo: odoo, esc: esc, SITE: SITE, BLOG: BLOG };
   if (typeof module !== 'undefined') module.exports = root.FGB;
 })(typeof window !== 'undefined' ? window : globalThis);
